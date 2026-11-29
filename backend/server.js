@@ -18,7 +18,7 @@ const app = express();
 const server = http.createServer(app);
 
 const __filename = fileURLToPath(import.meta.url);
-const _dirname = path.dirname(_filename);
+const __dirname = path.dirname(__filename);
 
 const frontendDistPath = path.resolve(
   __dirname,
@@ -87,7 +87,7 @@ io.use(async (socket, next) => {
 });
 
 io.on('connection', socket => {
-  socket.join(user:${socket.userId});
+  socket.join(`user:${socket.userId}`);
 });
 
 app.set('io', io);
@@ -130,7 +130,7 @@ try {
   await connectDB();
 
   server.listen(port, '0.0.0.0', () => {
-    console.log(HireHub server listening on ${port});
+    console.log(`HireHub server listening on ${port}`);
   });
 } catch (error) {
   console.error('Startup failed:', error);

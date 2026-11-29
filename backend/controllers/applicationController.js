@@ -37,9 +37,15 @@ export async function changeStatus(req, res) {
   application.statusHistory.push({ status, changedBy: req.user._id });
   await application.save();
   const notification = await Notification.create({
-    user: application.candidate, application: application._id, job: application.job._id,
-   message: `Your application for ${application.job.title} is now ${status}.`,
+    user: application.candidate,
+    application: application._id,
+    job: application.job._id,
+    message: `Your application for ${application.job.title} is now ${status}.`
   });
-  req.app.get(`io`).to(`user:${application.candidate}`).emit('notification:new', notification);
-  res.json({ application`, notification });
+
+  req.app.get('io')
+    .to(`user:${application.candidate}`)
+    .emit('notification:new', notification);
+
+  res.json({ application, notification });
 }

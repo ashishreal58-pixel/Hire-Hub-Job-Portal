@@ -5,11 +5,11 @@ export const SOCKET_URL = window.location.origin;
 export async function request(path, options = {}) {
   const { token, ...rest } = options;
 
-  const response = await fetch(${API}${path}, {
+  const response = await fetch(`${API}${path}`, {
     ...rest,
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: Bearer ${token} } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(rest.headers || {})
     }
   });

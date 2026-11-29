@@ -18,7 +18,7 @@ export async function apply(req, res) {
 }
 export async function mine(req, res) {
   const applications = await Application.find({ candidate: req.user._id }).populate('job').sort({ createdAt: -1 });
-  res.json({ applications });
+  res.json({ applications }); 
 }
 export async function forJob(req, res) {
   const job = await Job.findById(req.params.jobId);
@@ -40,6 +40,6 @@ export async function changeStatus(req, res) {
     user: application.candidate, application: application._id, job: application.job._id,
    message: `Your application for ${application.job.title} is now ${status}.`,
   });
-  req.app.get('io').to(user:${application.candidate}).emit('notification:new', notification);
-  res.json({ application, notification });
+  req.app.get(`io`).to(`user:${application.candidate}`).emit('notification:new', notification);
+  res.json({ application`, notification });
 }

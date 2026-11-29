@@ -106,7 +106,7 @@ app.use('/api', routes);
 app.use(express.static(frontendDistPath));
 
 // React Router fallback
-app.get('*', (req, res, next) => {
+app.get(/.*/, (req, res, next) => {
   if (req.path.startsWith('/api/')) {
     return next();
   }
